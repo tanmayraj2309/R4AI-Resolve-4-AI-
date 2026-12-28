@@ -1,0 +1,13 @@
+# R4AI — Full-Stack GenAI Support & Operations Platform
+target/
+dist/
+node_modules/
+.env
+**/.env
+.env.*
+!.env.example
+*.log
+*.iml
+.idea/
+.vscode/
+vectorstore.json

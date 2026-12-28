@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/r4ai}
+    username: ${SPRING_DATASOURCE_USERNAME:r4ai}
+    password: ${SPRING_DATASOURCE_PASSWORD:r4ai}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+  ai:
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        dimensions: ${VECTOR_DIMENSIONS:384}
+        table-name: vector_store

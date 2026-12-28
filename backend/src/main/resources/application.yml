@@ -1,0 +1,42 @@
+server:
+  port: 8080
+
+spring:
+  config:
+    import:
+      - optional:file:.env[.properties]
+      - optional:file:../.env[.properties]
+  application:
+    name: r4ai-backend
+  profiles:
+    default: h2
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+  ai:
+    model:
+      embedding: ${AI_EMBEDDING_PROVIDER:local}
+    openai:
+      base-url: ${AI_BASE_URL:https://api.groq.com/openai}
+      api-key: ${GROQ_API_KEY:${OPENAI_API_KEY:demo-key-not-configured}}
+      chat:
+        options:
+          model: ${AI_CHAT_MODEL:openai/gpt-oss-120b}
+          temperature: 0.2
+
+r4ai:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000}
+  eval:
+    pass-threshold: 4
+  rag:
+    top-k: 4
+    similarity-threshold: 0.20
+  harness:
+    confirmation-ttl-minutes: 15
+    max-history-turns: 12
