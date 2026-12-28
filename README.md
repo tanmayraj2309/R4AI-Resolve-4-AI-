@@ -114,6 +114,13 @@ docker compose up --build
 ```
 Open [http://localhost:3000](http://localhost:3000).
 
+### Option 3: 1-Click Cloud Deploy (Render / Railway)
+
+The root [Dockerfile](Dockerfile) builds both the React bundle and the Spring Boot JAR into a single container (zero CORS setup required, honors dynamic `$PORT`, health check at `/api/health`).
+
+- **Render (Blueprint):** In Render Dashboard → **New +** → **Blueprint** → select this GitHub repository (`render.yaml` is detected automatically). When prompted, paste your `GROQ_API_KEY` and deploy.
+- **Railway:** In Railway Dashboard → **New Project** → **Deploy from GitHub repo** (`railway.toml` uses the root `Dockerfile` automatically). Add `GROQ_API_KEY` in **Variables** and generate a public domain.
+
 ---
 
 ## Suggested Scenarios to Demo
